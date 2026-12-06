@@ -2,18 +2,22 @@
 
 import React, { useState } from 'react';
 import { MessageSquare, X } from 'lucide-react';
+import { Language } from '@/data/catalogue';
 
 interface AtelierConciergeProps {
+  lang?: Language;
   isOpen?: boolean;
   onClose?: () => void;
   initialSubject?: string;
 }
 
 export default function AtelierConcierge({
+  lang,
   isOpen: controlledOpen,
   onClose,
   initialSubject = '',
 }: AtelierConciergeProps) {
+  void lang;
   const [internalOpen, setInternalOpen] = useState(false);
   const [message, setMessage] = useState('');
   const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
