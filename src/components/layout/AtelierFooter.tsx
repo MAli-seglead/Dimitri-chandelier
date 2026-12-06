@@ -7,7 +7,7 @@ import { TRANSLATIONS } from '@/data/translations';
 
 interface AtelierFooterProps {
   lang: Language;
-  onEnquire: (subject: string) => void;
+  onEnquire?: (subject: string) => void;
 }
 
 export default function AtelierFooter({
@@ -15,11 +15,23 @@ export default function AtelierFooter({
   onEnquire,
 }: AtelierFooterProps) {
   const t = TRANSLATIONS[lang];
+  const nav = t.nav as Record<string, string | undefined>;
   const [year, setYear] = React.useState(2026);
 
   React.useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
+
+  const handleEnquire = () => {
+    if (onEnquire) {
+      onEnquire('Atelier Consultation / Bespoke Enquiry');
+      return;
+    }
+    const visitEl = document.getElementById('visit');
+    if (visitEl) {
+      visitEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <footer className="bg-[#0B0908] pt-14 sm:pt-20 pb-12 sm:pb-14 border-t border-[#26201A]">
@@ -39,10 +51,10 @@ export default function AtelierFooter({
             <div className="pt-1">
               <button
                 type="button"
-                onClick={() => onEnquire('Atelier Consultation / Bespoke Enquiry')}
+                onClick={handleEnquire}
                 className="inline-flex items-center gap-2 border border-[#C8A972]/60 hover:border-[#C8A972] hover:bg-[#C8A972] text-[#E5CBA0] hover:text-[#110F0D] px-5 py-2.5 text-[10px] uppercase tracking-[0.22em] font-medium transition cursor-pointer"
               >
-                <span>{t.nav.bookViewing}</span>
+                <span>{nav.bookViewing ?? 'Book Viewing'}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -90,17 +102,17 @@ export default function AtelierFooter({
             <ul className="space-y-2 text-xs text-[#9E9487]">
               <li>
                 <a href="#catalogue" className="hover:text-[#F5EFE6] transition">
-                  {t.nav.catalogue}
+                  {nav.collection ?? nav.catalogue ?? 'Collection'}
                 </a>
               </li>
               <li>
                 <a href="#provenance" className="hover:text-[#F5EFE6] transition">
-                  {t.nav.provenance}
+                  {nav.provenance ?? 'Provenance'}
                 </a>
               </li>
               <li>
                 <a href="#visit" className="hover:text-[#F5EFE6] transition">
-                  {t.nav.visit}
+                  {nav.visit ?? 'Visit'}
                 </a>
               </li>
             </ul>
